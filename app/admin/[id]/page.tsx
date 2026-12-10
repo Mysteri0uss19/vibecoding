@@ -11,7 +11,7 @@ type JobRecord = {
   position: string; employer: string | null; description: string | null; locations: string[]; salary_type: string;
   salary_min: number | null; salary_max: number | null; salary_unit: string | null; education: string | null;
   min_age: number | null; max_age: number | null; work_type: string | null; contact: unknown;
-  deadline: string | null; needs_review: string[]; created_at: string; status: string; reject_reason: string | null;
+  deadline: string | null; needs_review: string[]; created_at: string; status: string; reject_reason: string | null; approved_by_name: string | null;
 };
 const sourceTypes = ["government", "facebook_page", "line_group", "company_website", "notice", "other"] as const;
 function normalize(value: string | null) { return (value ?? "").trim().toLocaleLowerCase("th-TH").replace(/\s+/g, " "); }
@@ -50,9 +50,10 @@ export default async function AdminEditPage({ params }: { params: Promise<{ id: 
     normalize(candidate.employer) !== "" && normalize(candidate.employer) === normalize(job.employer),
   );
 
-  const userName = typeof user.user_metadata.full_name === "string" ? user.user_metadata.full_name : typeof user.user_metadata.name === "string" ? user.user_metadata.name : user.email?.split("@")[0] ?? "แอดมิน";
+  const { data: currentProfile } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle();
+  const userName = currentProfile?.display_name || (typeof user.user_metadata.full_name === "string" ? user.user_metadata.full_name : typeof user.user_metadata.name === "string" ? user.user_metadata.name : user.email?.split("@")[0] ?? "แอดมิน");
   return <main className="admin-page"><AdminHeader name={userName} email={user.email ?? ""} backHref="/admin" isAdmin={isAdmin} />
-    <div className="admin-container"><div className="admin-title-row"><div><p className="eyebrow">ตรวจประกาศ · {dateLabel(job.created_at)}</p><h1>{job.position}</h1><p className="muted">สถานะปัจจุบัน: {job.status}</p></div><span className={`status-pill status-${job.status}`}>{job.status}</span></div>
+    <div className="admin-container"><div className="admin-title-row"><div><p className="eyebrow">ตรวจประกาศ · {dateLabel(job.created_at)}</p><h1>{job.position}</h1><p className="muted">สถานะปัจจุบัน: {job.status}{job.approved_by_name ? ` · อนุมัติโดย ${job.approved_by_name}` : ""}</p></div><span className={`status-pill status-${job.status}`}>{job.status}</span></div>
       {job.reject_reason && <p className="alert alert-error">เหตุผลที่ปฏิเสธก่อนหน้า: {job.reject_reason}</p>}
       {duplicates.length > 0 && <section className="duplicate-warning"><div><strong>อาจเป็นประกาศซ้ำ</strong><p>พบประกาศตำแหน่งและนายจ้างเดียวกัน ภายในช่วง 30 วัน</p></div><ul>{duplicates.slice(0, 5).map((item) => <li key={item.id}><Link href={`/admin/${item.id}`}>{item.position} · {item.employer} · {dateLabel(item.created_at)} · {item.status}</Link></li>)}</ul></section>}
       <JobEditor initialJob={initialJob} imageUrl={imageUrl} />

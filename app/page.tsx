@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createJobImageUrl } from "@/lib/supabase/storage-admin";
+import { signOutAction } from "@/app/settings/actions";
 
 const PAGE_SIZE = 9;
 const salaryOptions = [
@@ -64,9 +65,10 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = user
-    ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
+    ? await supabase.from("profiles").select("role,display_name").eq("id", user.id).maybeSingle()
     : { data: null };
   const isAdmin = profile?.role === "admin";
+  const userName = profile?.display_name || (typeof user?.user_metadata.full_name === "string" ? user.user_metadata.full_name : typeof user?.user_metadata.name === "string" ? user.user_metadata.name : user?.email?.split("@")[0]);
   const { data, error, count } = await supabase.rpc("search_approved_jobs", {
     p_query: q || null,
     p_salary_min: salaryMin,
@@ -92,7 +94,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
   };
 
   return <main className="jobs-page">
-    <header className="jobs-header"><Link href="/" className="jobs-brand"><span className="jobs-logo">J</span><span>JobSnap</span></Link><div className="jobs-header-actions">{isAdmin && <Link className="button job-outline-button" href="/admin">Dashboard แอดมิน</Link>}<Link className="button jobs-share-button" href="/upload"><span aria-hidden="true">↑</span> แชร์ประกาศงาน</Link></div></header>
+    <header className="jobs-header"><Link href="/" className="jobs-brand"><span className="jobs-logo">J</span><span>JobSnap</span></Link><div className="jobs-header-actions">{user && <><Link className="jobs-account-link" href="/settings" title={`บัญชีที่เข้าสู่ระบบ: ${userName}`}><span className="jobs-account-avatar" aria-hidden="true">{userName?.slice(0, 1).toUpperCase() || "U"}</span><span className="jobs-account-name">{userName || "ผู้ใช้งาน"}</span></Link><form action={signOutAction}><button className="button job-outline-button jobs-logout-button" type="submit">ออกจากระบบ</button></form></>}{isAdmin && <Link className="button job-outline-button" href="/admin">Dashboard แอดมิน</Link>}<Link className="button jobs-share-button" href="/upload"><span aria-hidden="true">↑</span> แชร์ประกาศงาน</Link>{!user && <Link className="button job-outline-button" href="/login">เข้าสู่ระบบ</Link>}</div></header>
     <section className="jobs-hero"><div className="jobs-container"><div className="jobs-hero-top"><div className="jobs-hero-copy"><span className="hero-kicker"><span aria-hidden="true">⌖</span> พื้นที่ให้บริการ · จังหวัดสงขลา</span><h1>หางานที่ใช่<br /><span>ใกล้บ้านคุณ</span></h1><p className="jobs-subtitle">รวมประกาศงานในจังหวัดสงขลาไว้ในที่เดียว พร้อมภาพต้นฉบับและแหล่งที่มาให้ตรวจสอบ</p><div className="hero-highlights"><span><i aria-hidden="true">⌕</i> ค้นหาง่าย</span><span><i aria-hidden="true">✓</i> ตรวจสอบที่มาได้</span><span><i aria-hidden="true">⌖</i> งานในสงขลา</span></div></div><div className="hero-visual" aria-label="ภาพประกอบการตรวจสอบประกาศงาน"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-spark spark-one">✦</div><div className="hero-spark spark-two">✦</div><div className="hero-document"><div className="hero-document-top"><span className="hero-doc-logo">J</span><span>JOB SNAPSHOT</span><span className="hero-doc-check">✓</span></div><div className="hero-poster"><span className="hero-poster-pin">⌖</span><strong>งานในสงขลา</strong><small>ประกาศพร้อมแหล่งที่มา</small><div className="hero-poster-lines"><i/><i/><i/></div></div><div className="hero-document-bottom"><span className="hero-doc-dot"/> ภาพต้นฉบับตรวจสอบได้</div></div><div className="hero-float-note"><span>✓</span><div><strong>ตรวจสอบได้</strong><small>ทุกประกาศมีที่มา</small></div></div><div className="hero-count-note"><span aria-hidden="true">▤</span><div><strong>{total.toLocaleString("th-TH")}</strong><small>ประกาศที่ตรงกับตัวกรอง</small></div></div></div></div>
       <form className="search-form" action="/" method="get"><label className="search-box"><span aria-hidden="true">⌕</span><input name="q" defaultValue={q} placeholder="พิมพ์ตำแหน่ง เช่น บัญชี, ช่าง, ขับรถ" aria-label="ค้นหาตำแหน่ง นายจ้าง หรือลักษณะงาน" /></label><button className="button jobs-search-button" type="submit">ค้นหา</button></form>
       <nav className="quick-filters" aria-label="ตัวกรองด่วน">

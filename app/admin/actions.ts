@@ -26,12 +26,11 @@ export async function setReviewerAccessAction(formData: FormData) {
   if (!parsed.success) redirect("/admin/team?error=invalid");
 
   const enabled = parsed.data.can_review_jobs === "true";
-  const { data, error } = await supabase.from("profiles").update({
-    role: enabled ? "staff" : "user",
-    can_review_jobs: enabled,
-    updated_at: new Date().toISOString(),
-  }).eq("id", parsed.data.user_id).neq("role", "admin").select("id").maybeSingle();
-  if (error || !data) redirect("/admin/team?error=save");
+  const { data, error } = await supabase.rpc("set_reviewer_access", {
+    target_user_id: parsed.data.user_id,
+    enabled,
+  });
+  if (error || data !== true) redirect("/admin/team?error=save");
   revalidatePath("/admin/team");
   revalidatePath("/admin");
   redirect("/admin/team?updated=1");
@@ -111,15 +110,19 @@ async function updateStatus(formData: FormData, status: "approved" | "rejected" 
   const { supabase } = await requireReviewer();
   const parsed = decisionSchema.safeParse({ id: formData.get("id") });
   if (!parsed.success) return { error: "รหัสประกาศไม่ถูกต้อง" };
-  const update = status === "approved"
-    ? { status, approved_at: new Date().toISOString(), reject_reason: null, updated_at: new Date().toISOString() }
-    : status === "rejected"
+  if (status === "approved") {
+    const { data, error } = await supabase.rpc("approve_job_posting", { target_job_id: parsed.data.id });
+    if (error || data !== true) return { error: "อนุมัติไม่สำเร็จ รายการอาจไม่อยู่ในสถานะรอตรวจแล้ว" };
+    revalidateJob(parsed.data.id);
+    return { success: "อนุมัติประกาศแล้ว" };
+  }
+  const update = status === "rejected"
       ? { status, reject_reason: reason, updated_at: new Date().toISOString() }
       : { status, updated_at: new Date().toISOString() };
   const { error } = await supabase.from("job_postings").update(update).eq("id", parsed.data.id);
   if (error) return { error: "เปลี่ยนสถานะไม่สำเร็จ กรุณาลองใหม่" };
   revalidateJob(parsed.data.id);
-  return { success: status === "approved" ? "อนุมัติประกาศแล้ว" : status === "rejected" ? "ปฏิเสธประกาศแล้ว" : "ซ่อนประกาศแล้ว" };
+  return { success: status === "rejected" ? "ปฏิเสธประกาศแล้ว" : "ซ่อนประกาศแล้ว" };
 }
 
 export async function approveJobAction(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
