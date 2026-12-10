@@ -12,6 +12,7 @@ const notoSansThai = Noto_Sans_Thai({
 export const metadata: Metadata = {
   title: "JobSnap",
   description: "แพลตฟอร์มค้นหาและจัดการประกาศงาน",
+  icons: { icon: "/jobsnap-mark.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

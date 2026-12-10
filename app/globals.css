@@ -149,7 +149,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .jobs-header { height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(28px, calc((100vw - 1480px) / 2)); background: #fff; border-bottom: 1px solid #e4e8f0; }
 .jobs-header-actions { display: flex; align-items: center; gap: 10px; }
 .jobs-brand { display: inline-flex; align-items: center; gap: 11px; color: #1e2739; font-size: 25px; font-weight: 850; }
-.jobs-logo { width: 43px; height: 43px; display: grid; place-items: center; color: #fff; background: #3853d4; border-radius: 13px; font-size: 23px; }
+.jobs-logo { width: 43px; height: 43px; display: grid; place-items: center; color: transparent; background: url("/jobsnap-mark.svg") center / contain no-repeat; border-radius: 13px; font-size: 0; }
 .jobs-share-button, .jobs-search-button { color: #fff; background: #3853d4; border-color: #3853d4; }
 .jobs-share-button:hover, .jobs-search-button:hover { background: #2d46be; }
 .jobs-share-button span { font-size: 21px; line-height: 1; }

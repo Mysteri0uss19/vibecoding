@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="8" y1="4" x2="57" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#526BE8"/>
+      <stop offset="1" stop-color="#344BC1"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="40" y1="7" x2="52" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DF2D1"/>
+      <stop offset="1" stop-color="#5DD2A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="url(#brand)"/>
+  <path d="M20 13.5h17.6L47 22.9v23.6a4.5 4.5 0 0 1-4.5 4.5h-22a4.5 4.5 0 0 1-4.5-4.5V18a4.5 4.5 0 0 1 4.5-4.5Z" fill="white"/>
+  <path d="M37 14v7a2 2 0 0 0 2 2h7" fill="#DDE4FF"/>
+  <path d="M37 14v7a2 2 0 0 0 2 2h7" stroke="#DDE4FF" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="22" y="27" width="13" height="3.5" rx="1.75" fill="#536BE0"/>
+  <rect x="22" y="34" width="19" height="3" rx="1.5" fill="#C3CCF1"/>
+  <rect x="22" y="40" width="15" height="3" rx="1.5" fill="#C3CCF1"/>
+  <path d="M49 7.5 51 12l4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="url(#spark)"/>
+  <circle cx="44.5" cy="45" r="9.5" fill="#43C58D" stroke="white" stroke-width="2.5"/>
+  <path d="m40.5 45 2.6 2.6 5.4-5.4" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
