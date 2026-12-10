@@ -171,6 +171,17 @@ button:disabled { cursor: wait; opacity: .65; }
 .jobs-share-button, .jobs-search-button { color: #fff; background: #3853d4; border-color: #3853d4; }
 .jobs-share-button:hover, .jobs-search-button:hover { background: #2d46be; }
 .jobs-share-button span { font-size: 21px; line-height: 1; }
+.jobs-header .header-share-button { position: relative; isolation: isolate; min-height: 48px; overflow: hidden; gap: 10px; padding: 8px 17px 8px 10px; border: 1px solid #6578eb; border-radius: 14px; background: linear-gradient(115deg, #344fc9 0%, #4e67e4 58%, #735ce2 100%); box-shadow: 0 7px 17px #3853d43b, inset 0 1px #ffffff35; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+.jobs-header .header-share-button::before { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(105deg, transparent 25%, #ffffff38 48%, transparent 70%); transform: translateX(-115%); transition: transform .5s ease; }
+.jobs-header .header-share-button:hover { background: linear-gradient(115deg, #3049bd 0%, #465fe0 58%, #694fd7 100%); transform: translateY(-2px); box-shadow: 0 11px 24px #3853d454, inset 0 1px #ffffff45; filter: saturate(1.08); }
+.jobs-header .header-share-button:hover::before { transform: translateX(115%); }
+.jobs-header .header-share-button:active { transform: translateY(0) scale(.98); }
+.jobs-header .header-share-button:focus-visible { outline: 3px solid #aab6ff; outline-offset: 3px; }
+.jobs-header .header-share-button > span { position: relative; z-index: 1; font-size: 14px; line-height: 1.2; }
+.jobs-header .header-share-button .header-share-icon { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #ffffff45; border-radius: 9px; color: #fff; background: #ffffff20; font-size: 20px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+.jobs-header .header-share-button:hover .header-share-icon { transform: translateY(-2px); background: #ffffff30; }
+.dark .jobs-header .header-share-button { border-color: #7185ff; background: linear-gradient(115deg, #3b56d9, #596fe8 58%, #8069e9); box-shadow: 0 8px 20px #080d2080, inset 0 1px #ffffff35; }
+.dark .jobs-header .header-share-button:hover { background: linear-gradient(115deg, #4863e9, #667bf2 58%, #8c75f2); box-shadow: 0 12px 25px #080d20a8, inset 0 1px #ffffff45; }
 .jobs-container { width: min(1480px, calc(100% - 56px)); margin: 0 auto; }
 .my-jobs-container { max-width: 1040px; padding-top: 25px; padding-bottom: 55px; }
 .my-jobs-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 27px 0 23px; }
@@ -592,6 +603,7 @@ button:disabled { cursor: wait; opacity: .65; }
   .jobs-header .jobs-share-button { padding: 7px 10px; font-size: 13px; }
   .jobs-header-actions { gap: 6px; }
   .jobs-header-actions .button { padding: 7px 9px; min-height: 40px; font-size: 12px; }
+  .jobs-header-actions .header-share-button { min-height: 44px; padding: 6px 10px 6px 7px; }
   .jobs-header-actions .jobs-logout-button { min-height: 44px; }
   .jobs-account-link { gap: 5px; font-size: 11px; }
   .jobs-account-name { max-width: 65px; }
