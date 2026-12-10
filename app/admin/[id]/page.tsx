@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireReviewer } from "@/lib/admin-auth";
-import { createJobImageUrl } from "@/lib/supabase/storage-admin";
 import JobEditor, { type EditableJob } from "../job-editor";
 import DecisionPanel from "../decision-panel";
 import AdminHeader from "../admin-header";
@@ -24,7 +23,7 @@ export default async function AdminEditPage({ params }: { params: Promise<{ id: 
   const { data, error } = await supabase.from("job_postings").select("*").eq("id", id).maybeSingle();
   if (error || !data) notFound();
   const job = data as unknown as JobRecord;
-  const imageUrl = await createJobImageUrl(job.image_path, 600);
+  const imageUrl = `/api/jobs/${job.id}/image`;
   const sourceType = sourceTypes.includes(job.source_type as (typeof sourceTypes)[number]) ? job.source_type as EditableJob["source_type"] : "other";
   const contactValue = job.contact && typeof job.contact === "object" ? job.contact as { phone?: unknown; line_id?: unknown } : {};
   const initialJob: EditableJob = {

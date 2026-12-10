@@ -10,10 +10,3 @@ export function createStorageAdminClient() {
   });
 }
 
-export async function createJobImageUrl(path: string | null | undefined, expiresIn = 600) {
-  if (!path) return null;
-  const client = createStorageAdminClient();
-  if (!client) return null;
-  const { data, error } = await client.storage.from("job-images").createSignedUrl(path, expiresIn);
-  return error ? null : data.signedUrl;
-}

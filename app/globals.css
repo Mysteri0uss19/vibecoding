@@ -153,6 +153,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .jobs-account-avatar, .settings-avatar { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #3853d4; font-weight: 800; }
 .jobs-account-name { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jobs-header-actions form, .topbar-actions form { margin: 0; }
+.mobile-label { display: none; }
 .jobs-logout-button { min-height: 44px; }
 .settings-page { max-width: 960px; }
 .settings-panel { max-width: 760px; }
@@ -171,6 +172,30 @@ button:disabled { cursor: wait; opacity: .65; }
 .jobs-share-button:hover, .jobs-search-button:hover { background: #2d46be; }
 .jobs-share-button span { font-size: 21px; line-height: 1; }
 .jobs-container { width: min(1480px, calc(100% - 56px)); margin: 0 auto; }
+.my-jobs-container { max-width: 1040px; padding-top: 25px; padding-bottom: 55px; }
+.my-jobs-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 27px 0 23px; }
+.my-jobs-heading h1 { margin: 9px 0 3px; color: #20283a; font-size: clamp(27px, 4vw, 36px); }
+.my-jobs-heading p:not(.hero-kicker) { margin: 0; color: #788297; }
+.my-jobs-tabs { display: flex; gap: 10px; padding: 0 0 19px; border-bottom: 1px solid #e0e6f0; }
+.my-jobs-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #d9dfec; border-radius: 999px; color: #56637b; background: #fff; font-weight: 750; }
+.my-jobs-tab > span { min-width: 23px; padding: 0 6px; border-radius: 999px; text-align: center; background: #f0f2f7; font-size: 12px; }
+.my-jobs-tab.active { color: #304ec9; border-color: #8293ee; background: #edf1ff; }
+.my-jobs-list { display: grid; gap: 13px; padding-top: 18px; }
+.my-job-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; padding: 16px; border: 1px solid #e0e6f0; border-radius: 16px; background: #fff; box-shadow: 0 6px 22px #1c2c5508; }
+.my-job-thumb { min-height: 132px; display: grid; place-items: center; overflow: hidden; border-radius: 11px; color: #788297; background: #f0f2f7; text-align: center; font-size: 12px; }
+.my-job-thumb img { width: 100%; height: 100%; min-height: 132px; object-fit: cover; }
+.my-job-content { min-width: 0; }
+.my-job-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.my-job-top time { color: #788297; font-size: 12px; }
+.my-job-card h2 { margin: 7px 0 0; color: #20283a; font-size: 19px; line-height: 1.4; }
+.my-job-employer { margin: 2px 0 10px; color: #788297; }
+.my-job-reason { margin-top: 12px; padding: 11px 13px; border: 1px solid #f0c4bd; border-radius: 10px; color: #8b3428; background: #fff3f1; }
+.my-job-reason p { margin: 2px 0 0; }
+.my-job-card .button { margin-top: 12px; }
+.my-jobs-empty { margin-top: 20px; padding: 50px 18px; border: 1px solid #e0e6f0; border-radius: 16px; background: #fff; text-align: center; }
+.my-jobs-empty > span { color: #3853d4; font-size: 30px; }
+.my-jobs-empty h2 { margin: 6px 0; color: #20283a; }
+.my-jobs-empty p { margin: 0 auto 14px; color: #788297; }
 .jobs-hero { position: relative; overflow: hidden; padding: 40px 0 25px; background: radial-gradient(ellipse at 83% 12%, #dfe6ff 0, transparent 33%), linear-gradient(135deg, #f4f6fb 0%, #f7f8fc 55%, #edf1ff 100%); }
 .jobs-hero-top { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); align-items: center; gap: 30px; min-height: 265px; }
 .jobs-hero-copy { padding: 14px 0 24px; }
@@ -291,6 +316,14 @@ button:disabled { cursor: wait; opacity: .65; }
 .dark .jobs-page, .dark .detail-page { background: #121722; color: #e8ebf3; }
 .dark .jobs-header, .dark .jobs-footer { background: #1b2230; border-color: #30394a; }
 .dark .jobs-account-link, .dark .upload-account { color: #e8ebf3; }
+.dark .my-jobs-heading h1, .dark .my-job-card h2, .dark .my-jobs-empty h2 { color: #ecf0fa; }
+.dark .my-jobs-heading p:not(.hero-kicker), .dark .my-job-top time, .dark .my-job-employer { color: #a8b1c3; }
+.dark .my-jobs-tabs { border-color: #30394a; }
+.dark .my-jobs-tab, .dark .my-job-card, .dark .my-jobs-empty { border-color: #354055; background: #1b2230; color: #dce2f0; }
+.dark .my-jobs-tab > span { background: #141a25; }
+.dark .my-jobs-tab.active { border-color: #7084ee; background: #222d49; color: #dce3ff; }
+.dark .my-job-thumb { background: #141a25; color: #a8b1c3; }
+.dark .my-job-reason { background: #351e1b; border-color: #704139; color: #ffc3b7; }
 .dark .jobs-account-link:hover, .dark .upload-account:hover { color: #aab7ff; }
 .dark .settings-role { color: #dbe2ff; background: #2a365c; }
 .dark .settings-identity { border-color: var(--line); }
@@ -562,12 +595,23 @@ button:disabled { cursor: wait; opacity: .65; }
   .jobs-header-actions .jobs-logout-button { min-height: 44px; }
   .jobs-account-link { gap: 5px; font-size: 11px; }
   .jobs-account-name { max-width: 65px; }
+  .jobs-header-actions .jobs-account-name { max-width: 34px; }
+  .jobs-header-actions .jobs-my-jobs-link .desktop-label, .jobs-header-actions .jobs-admin-link .desktop-label { display: none; }
+  .jobs-header-actions .jobs-my-jobs-link .mobile-label, .jobs-header-actions .jobs-admin-link .mobile-label { display: inline; }
   .jobs-account-avatar { width: 30px; height: 30px; }
   .upload-account { gap: 5px; font-size: 11px; }
   .upload-account > span:last-child { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .settings-identity { flex-wrap: wrap; }
   .settings-role { margin-left: 68px; }
   .jobs-container { width: calc(100% - 28px); }
+  .my-jobs-heading { align-items: flex-start; flex-direction: column; padding-top: 20px; }
+  .my-jobs-heading > .button { width: 100%; }
+  .my-jobs-tabs { gap: 6px; }
+  .my-jobs-tab { flex: 1; justify-content: center; gap: 5px; min-height: 44px; padding: 7px 8px; font-size: 12px; }
+  .my-job-card { grid-template-columns: 78px minmax(0,1fr); gap: 10px; padding: 11px; }
+  .my-job-thumb, .my-job-thumb img { min-height: 106px; }
+  .my-job-card h2 { font-size: 16px; }
+  .my-job-top { align-items: flex-start; flex-direction: column; gap: 3px; }
   .jobs-hero { padding: 25px 0 17px; }
   .jobs-hero-top { grid-template-columns: 1fr; gap: 0; min-height: auto; }
   .jobs-hero-copy { padding: 5px 0 12px; }

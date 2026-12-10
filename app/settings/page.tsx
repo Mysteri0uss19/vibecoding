@@ -22,7 +22,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Sea
   const error = first(params.error);
 
   return <main className="page-wrap settings-page">
-    <header className="topbar"><Link className="brand" href="/">JobSnap</Link><div className="topbar-actions"><Link className="button button-quiet" href="/">กลับหน้าค้นหางาน</Link><form action={signOutAction}><button className="button button-quiet" type="submit">ออกจากระบบ</button></form></div></header>
+    <header className="topbar"><Link className="brand" href="/">JobSnap</Link><div className="topbar-actions"><Link className="button button-quiet" href="/my-jobs">ประกาศของฉัน</Link><Link className="button button-quiet" href="/">กลับหน้าค้นหางาน</Link><form action={signOutAction}><button className="button button-quiet" type="submit">ออกจากระบบ</button></form></div></header>
     <section className="intro"><p className="eyebrow">บัญชีของฉัน</p><h1>ตั้งค่าบัญชีผู้ใช้</h1><p>แก้ไขชื่อที่แสดงใน JobSnap และตรวจสอบข้อมูลบัญชีของคุณ</p></section>
     <section className="panel settings-panel">
       <div className="settings-identity"><span className="settings-avatar" aria-hidden="true">{(profile?.display_name || fallbackName).slice(0, 1).toUpperCase()}</span><div><h2>{profile?.display_name || fallbackName}</h2><p>{user.email || "ไม่พบอีเมลบัญชี"}</p></div><span className="settings-role">{role}</span></div>

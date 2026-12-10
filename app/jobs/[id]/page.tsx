@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createJobImageUrl } from "@/lib/supabase/storage-admin";
 import { signOutAction } from "@/app/settings/actions";
 
 type Job = {
@@ -28,7 +27,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
   if (error || !data) notFound();
   const job = data as unknown as Job;
   job.locations = (job.locations ?? []).filter((location) => location === "สงขลา");
-  const imageUrl = await createJobImageUrl(job.image_path, 600);
+  const imageUrl = `/api/jobs/${job.id}/image`;
   const safeSourceUrl = (() => {
     if (!job.source_url) return null;
     try {

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { requireReviewer } from "@/lib/admin-auth";
-import { createJobImageUrl } from "@/lib/supabase/storage-admin";
 import AdminHeader from "./admin-header";
 
 const PAGE_SIZE = 12;
@@ -27,7 +26,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
   const rows = (data ?? []) as JobRow[];
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const jobs = await Promise.all(rows.map(async (job) => ({ ...job, imageUrl: await createJobImageUrl(job.image_path) })));
+  const jobs = rows.map((job) => ({ ...job, imageUrl: `/api/jobs/${job.id}/image` }));
 
   const { data: currentProfile } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle();
   const userName = currentProfile?.display_name || (typeof user.user_metadata.full_name === "string" ? user.user_metadata.full_name : typeof user.user_metadata.name === "string" ? user.user_metadata.name : user.email?.split("@")[0] ?? "แอดมิน");
